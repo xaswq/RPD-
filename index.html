@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能图片取色器</title>
+    <!-- 引入外部CSS样式文件 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 页面头部 -->
+        <div class="header">
+            <h1>🎨 智能图片取色器</h1>
+            <p>上传图片，精准取色，智能提取色卡</p>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <!-- 图片上传区域 -->
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <div class="upload-text">点击或拖拽图片到此处上传</div>
+                    <button class="btn" id="uploadBtn">选择图片</button>
+                    <!-- 隐藏的文件输入框 -->
+                    <input type="file" id="fileInput" accept="image/*">
+                </div>
+            </div>
+
+            <!-- 图片显示区域 -->
+            <div class="image-section" id="imageSection">
+                <div class="image-container">
+                    <!-- 用于显示图片的画布 -->
+                    <canvas id="imageCanvas"></canvas>
+                </div>
+                
+                <!-- 图片操作提示 -->
+                <div class="image-tip">
+                    <p>🖱️ 将鼠标悬停到图像上进行取色，左键点击选择颜色</p>
+                </div>
+
+                <!-- 当前颜色信息显示区域 -->
+                <div class="color-info">
+                    <h3>当前颜色信息</h3>
+                    <div class="color-display">
+                        <!-- 颜色预览块 -->
+                        <div class="color-preview" id="colorPreview"></div>
+                        <!-- 颜色值显示 -->
+                        <div class="color-values">
+                            <div class="color-value">HEX: <span id="hexValue">#FFFFFF</span></div>
+                            <div class="color-value">RGB: <span id="rgbValue">rgb(255, 255, 255)</span></div>
+                            <div class="color-value">HSL: <span id="hslValue">hsl(0, 0%, 100%)</span></div>
+                        </div>
+                    </div>
+                    <!-- 复制当前颜色按钮 -->
+                    <button class="btn btn-success" id="copyColorBtn">复制当前颜色</button>
+                </div>
+            </div>
+
+            <!-- 色卡显示区域 -->
+            <div class="palette-section" id="paletteSection" style="display: none;">
+                <h3 class="section-title">智能色卡提取</h3>
+                <!-- 色卡容器 -->
+                <div class="palette-container" id="paletteContainer"></div>
+                <div class="copy-section">
+                    <!-- 复制所有色卡按钮 -->
+                    <button class="btn" id="copyPaletteBtn">一键复制所有色卡</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知提示框 -->
+    <div class="notification" id="notification">已复制到剪贴板！</div>
+
+    <!-- 引入外部JavaScript文件 -->
+    <script src="script.js"></script>
+</body>
+</html>
